@@ -673,7 +673,13 @@ export default function MenuRecommender({
                 {MEAL_TYPE_LABEL_MAP[pickedMenu.meal_type] ??
                   pickedMenu.meal_type}
               </span>
-              <span className="rounded-full border border-[#1a1a1a] bg-[#c94245] px-3 py-1 font-mono text-xs font-semibold text-[#f9f5f2]">
+              <span
+                className={`rounded-full border border-[#1a1a1a] px-3 py-1 font-mono text-xs font-semibold ${
+                  isSpicyMenu(pickedMenu.spicy)
+                    ? "bg-[#c94245] text-[#f9f5f2]"
+                    : "bg-[#f9f5f2] text-[#1a1a1a]"
+                }`}
+              >
                 {isSpicyMenu(pickedMenu.spicy) ? "매운 음식" : "안 매운 음식"}
               </span>
             </div>
