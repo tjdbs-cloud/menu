@@ -15,3 +15,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+
+## Supabase Table & Access Rules
+
+When creating or accessing tables in Supabase:
+
+- Always include explicit `GRANT` SQL statements (`SELECT`, `INSERT`, `UPDATE`, `DELETE`, etc.) so that the `anon` and `authenticated` roles can access the table through the PostgREST API.
+- Always enable RLS (Row Level Security) on the table and include policies restricting read and write access to `authenticated` users only.
